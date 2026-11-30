@@ -4,11 +4,15 @@ plugins {
 
 android {
     namespace 'com.lautung.mvpdagger2demo01'
-    compileSdk 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId "com.lautung.mvpdagger2demo01"
-        minSdk 23
+        minSdk 24
         targetSdk 36
         versionCode 1
         versionName "1.0"
