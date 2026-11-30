@@ -10,16 +10,11 @@ import com.lautung.mvpdagger2demo.App;
 
 import javax.inject.Inject;
 
-import butterknife.ButterKnife;
-import butterknife.Unbinder;
-
-
 public abstract class BaseActivity<P extends BasePresenter> extends AppCompatActivity {
 
     protected static final String TAG = BaseActivity.class.getSimpleName();
 
     protected App mApplication;
-    private Unbinder mUnbinder;
 
     @Inject// @Inject作用一: 用来标记需要依赖的变量
     protected P mPresenter;
@@ -33,24 +28,21 @@ public abstract class BaseActivity<P extends BasePresenter> extends AppCompatAct
         mContext = this;
 
         setContentView(layoutId());
-        mUnbinder = ButterKnife.bind(this);
+        bindViews();
         initData();
     }
-
-
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (mUnbinder != Unbinder.EMPTY) mUnbinder.unbind();
         if (mPresenter != null) {
             mPresenter.onDestory();
         }
         this.mPresenter = null;
-        this.mUnbinder = null;
         this.mApplication = null;
     }
-
+    /** 子类在此完成 findViewById 与事件绑定。 */
+    protected void bindViews() {}
 
     protected abstract int layoutId();
 

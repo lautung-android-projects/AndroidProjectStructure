@@ -9,15 +9,9 @@ import com.lautung.mvpdemo.MainActivity;
 import com.lautung.mvpdemo.R;
 import com.lautung.mvpdemo.base.BaseActivity;
 
-import butterknife.BindView;
-
-import butterknife.OnClick;
-
 public class LoginActivity extends BaseActivity<LoginContract.Presenter> implements LoginContract.View {
 
-    @BindView(R.id.et_username)
     EditText et_username;
-    @BindView(R.id.et_password)
     EditText et_password;
 
     @Override
@@ -26,11 +20,17 @@ public class LoginActivity extends BaseActivity<LoginContract.Presenter> impleme
     }
 
     @Override
+    protected void bindViews() {
+        et_username = findViewById(R.id.et_username);
+        et_password = findViewById(R.id.et_password);
+        findViewById(R.id.btn_login).setOnClickListener(this::onClick);
+    }
+
+    @Override
     protected void initData() {
          new LoginPresenter(this).start();
     }
 
-    @OnClick(R.id.btn_login)
     public void onClick(View v) {
         String username = et_username.getText().toString();
         String password = et_password.getText().toString();

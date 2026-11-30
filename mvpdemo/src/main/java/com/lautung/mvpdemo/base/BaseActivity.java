@@ -6,14 +6,10 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import butterknife.ButterKnife;
-import butterknife.Unbinder;
-
 public abstract class BaseActivity<P extends BasePresenter> extends AppCompatActivity {
 
     protected static final String TAG = BaseActivity.class.getSimpleName();
 
-    private Unbinder mUnbinder;
     protected P mPresenter;
     protected Context mContext;
 
@@ -22,7 +18,7 @@ public abstract class BaseActivity<P extends BasePresenter> extends AppCompatAct
         super.onCreate(savedInstanceState);
         mContext = this;
         setContentView(layoutId());
-        mUnbinder = ButterKnife.bind(this);
+        bindViews();
 
         initData();
     }
@@ -30,15 +26,15 @@ public abstract class BaseActivity<P extends BasePresenter> extends AppCompatAct
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (mUnbinder != Unbinder.EMPTY) mUnbinder.unbind();
         if (mPresenter != null) {
             mPresenter.onDestory();
         }
         this.mPresenter = null;
-        this.mUnbinder = null;
         this.mContext = null;
     }
 
+    /** 子类在此完成 findViewById 与事件绑定。 */
+    protected void bindViews() {}
 
     protected abstract int layoutId();
 

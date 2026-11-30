@@ -8,23 +8,17 @@ import android.view.ViewGroup;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import butterknife.ButterKnife;
-import butterknife.Unbinder;
-
-
 public abstract class BaseFragment<P extends BasePresenter> extends Fragment {
     protected BaseActivity mActivity;
     protected View mRootView;
     protected final String TAG = this.getClass().getSimpleName();
     protected P mPresenter;
-    private Unbinder mUnbinder;
 
     @Nullable
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         mRootView = inflater.inflate(layoutId(), container, false);
-        //绑定到butterknife
-        mUnbinder = ButterKnife.bind(this, mRootView);
+        bindViews(mRootView);
         return mRootView;
     }
 
@@ -46,7 +40,6 @@ public abstract class BaseFragment<P extends BasePresenter> extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        if (mUnbinder != Unbinder.EMPTY) mUnbinder.unbind();
     }
 
     @Override
@@ -55,9 +48,9 @@ public abstract class BaseFragment<P extends BasePresenter> extends Fragment {
         this.mPresenter = null;
         this.mActivity = null;
         this.mRootView = null;
-        this.mUnbinder = null;
     }
-
+    /** 子类在此完成 findViewById 与事件绑定。 */
+    protected void bindViews(View rootView) {}
 
     protected abstract int layoutId();
 

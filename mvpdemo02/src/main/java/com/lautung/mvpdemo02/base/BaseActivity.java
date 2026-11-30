@@ -8,15 +8,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.lautung.mvpdemo02.App;
 
-import butterknife.ButterKnife;
-import butterknife.Unbinder;
-
 public abstract class BaseActivity<P extends BasePresenter> extends AppCompatActivity{
 
     protected static final String TAG = BaseActivity.class.getSimpleName();
 
     protected App mApplication;
-    private Unbinder mUnbinder;
     protected P mPresenter;
     protected Context mContext;
 
@@ -28,7 +24,7 @@ public abstract class BaseActivity<P extends BasePresenter> extends AppCompatAct
         mContext = this;
 
         setContentView(layoutId());
-        mUnbinder = ButterKnife.bind(this);
+        bindViews();
 
         initData();
     }
@@ -36,15 +32,14 @@ public abstract class BaseActivity<P extends BasePresenter> extends AppCompatAct
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (mUnbinder != Unbinder.EMPTY) mUnbinder.unbind();
         if(mPresenter!=null){
             mPresenter.onDestory();
         }
         this.mPresenter = null;
-        this.mUnbinder = null;
         this.mApplication = null;
     }
-
+    /** 子类在此完成 findViewById 与事件绑定。 */
+    protected void bindViews() {}
 
     protected abstract int layoutId();
 

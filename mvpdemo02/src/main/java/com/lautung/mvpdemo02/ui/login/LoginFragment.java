@@ -5,27 +5,26 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
-
 import com.lautung.mvpdemo02.MainActivity;
 import com.lautung.mvpdemo02.R;
 import com.lautung.mvpdemo02.base.BaseFragment;
-
-import butterknife.BindView;
-import butterknife.OnClick;
 
 /**
  * view层负责界面控件的显示
  */
 public class LoginFragment extends BaseFragment<LoginContract.Presenter> implements LoginContract.View {
 
-    @BindView(R.id.et_username)
-    EditText et_username;
-    @BindView(R.id.et_password)
-    EditText et_password;
-
+        EditText et_username;
+        EditText et_password;
 
     private LoginFragment() {
         // Required empty public constructor
+    }
+    @Override
+    protected void bindViews(View rootView) {
+        et_username = rootView.findViewById(R.id.et_username);
+        et_password = rootView.findViewById(R.id.et_password);
+        rootView.findViewById(R.id.btn_login).setOnClickListener(this::onClick);
     }
 
     @Override
@@ -42,13 +41,11 @@ public class LoginFragment extends BaseFragment<LoginContract.Presenter> impleme
         return new LoginFragment();
     }
 
-    @OnClick(R.id.btn_login)
-    public void onClick(View v) {
+        public void onClick(View v) {
         String username = et_username.getText().toString();
         String password = et_password.getText().toString();
         mPresenter.login(username, password);
     }
-
 
     @Override
     public void loginSuccess(String result) {
