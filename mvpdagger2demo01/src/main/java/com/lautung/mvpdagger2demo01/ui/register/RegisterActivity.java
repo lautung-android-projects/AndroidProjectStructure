@@ -1,6 +1,5 @@
 package com.lautung.mvpdagger2demo01.ui.register;
 
-
 import android.content.Intent;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -17,27 +16,28 @@ import java.util.concurrent.TimeUnit;
 
 import javax.inject.Inject;
 
-import butterknife.BindView;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 
 public class RegisterActivity extends BaseActivity implements RegisterContract.View {
 
-
-    @BindView(R.id.et_username)
-    EditText etUsername;
-    @BindView(R.id.et_password)
-    EditText etPassword;
-    @BindView(R.id.et_re_password)
-    EditText etRePassword;
-    @BindView(R.id.btn_register)
-    Button btnRegister;
+        EditText etUsername;
+        EditText etPassword;
+        EditText etRePassword;
+        Button btnRegister;
 
     @Inject
     RegisterPresenter presenter;
 
     private static int SECOND = 20;
     private Observable<Boolean> registerObservable;
+    @Override
+    protected void bindViews() {
+        etUsername = findViewById(R.id.et_username);
+        etPassword = findViewById(R.id.et_password);
+        etRePassword = findViewById(R.id.et_re_password);
+        btnRegister = findViewById(R.id.btn_register);
+    }
 
     @Override
     protected int layoutId() {
@@ -63,7 +63,6 @@ public class RegisterActivity extends BaseActivity implements RegisterContract.V
                                     RxView.enabled(btnRegister).accept(true);
                                 }));
 
-
         Observable<CharSequence> observableName = RxTextView.textChanges(etUsername);
         Observable<CharSequence> observablePassword = RxTextView.textChanges(etPassword);
         Observable<CharSequence> observableRePassword = RxTextView.textChanges(etRePassword);
@@ -82,7 +81,6 @@ public class RegisterActivity extends BaseActivity implements RegisterContract.V
                     String password = etPassword.getText().toString();
                     presenter.register(username, password, password);
                 });
-
 
     }
 

@@ -6,20 +6,15 @@ import android.os.Bundle;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-
 import com.lautung.mvpdagger2demo01.App;
 
-import butterknife.ButterKnife;
-import butterknife.Unbinder;
 import dagger.android.AndroidInjection;
-
 
 public abstract class BaseActivity extends AppCompatActivity {
 
     protected static final String TAG = BaseActivity.class.getSimpleName();
 
     protected App mApplication;
-    private Unbinder mUnbinder;
 
     protected Context mContext;
 
@@ -32,20 +27,17 @@ public abstract class BaseActivity extends AppCompatActivity {
         mContext = this;
 
         setContentView(layoutId());
-        mUnbinder = ButterKnife.bind(this);
+        bindViews();
         initData();
     }
-
-
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        if (mUnbinder != Unbinder.EMPTY) mUnbinder.unbind();
-        this.mUnbinder = null;
         this.mApplication = null;
     }
-
+    /** 子类在此完成 findViewById 与事件绑定。 */
+    protected void bindViews() {}
 
     protected abstract int layoutId();
 

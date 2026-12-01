@@ -12,7 +12,8 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-        <activity android:name="com.lautung.mvpdagger2demo.ui.register.RegisterActivity">
+        <activity
+            android:exported="true" android:name="com.lautung.mvpdagger2demo.ui.register.RegisterActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

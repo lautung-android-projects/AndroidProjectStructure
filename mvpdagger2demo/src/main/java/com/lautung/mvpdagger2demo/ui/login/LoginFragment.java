@@ -1,6 +1,7 @@
 package com.lautung.mvpdagger2demo.ui.login;
 
 import android.content.Intent;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -13,7 +14,6 @@ import com.lautung.mvpdagger2demo.ui.main.MainActivity;
 
 import java.util.concurrent.TimeUnit;
 
-import butterknife.BindView;
 import io.reactivex.Observable;
 import io.reactivex.android.schedulers.AndroidSchedulers;
 
@@ -22,16 +22,18 @@ import io.reactivex.android.schedulers.AndroidSchedulers;
  */
 public class LoginFragment extends BaseFragment<LoginContract.Presenter> implements LoginContract.View {
 
-    @BindView(R.id.et_username)
-    EditText et_username;
-    @BindView(R.id.et_password)
-    EditText et_password;
-    @BindView(R.id.btn_login)
-    Button btnLogin;
-
+        EditText et_username;
+        EditText et_password;
+        Button btnLogin;
 
     private LoginFragment() {
         // Required empty public constructor
+    }
+    @Override
+    protected void bindViews(View rootView) {
+        et_username = rootView.findViewById(R.id.et_username);
+        et_password = rootView.findViewById(R.id.et_password);
+        btnLogin = rootView.findViewById(R.id.btn_login);
     }
 
     @Override
@@ -69,7 +71,6 @@ public class LoginFragment extends BaseFragment<LoginContract.Presenter> impleme
     private static boolean isPasswordValid(String pwd) {
         return pwd.length() >= 6;
     }
-
 
     @Override
     public void loginSuccess(LoginContract.Model result) {
